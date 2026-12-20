@@ -1,6 +1,6 @@
 # k-crypto-pkcs12
 
-K0335 · 证书包读取 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0335 · 证书包读取 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 PKCS#12 PFX 证书包打开与完整性验证器，在交付受保护证书/私钥载荷前强制验证密码派生的 MAC 摘要与版本 v3，未验签绝不暴露载荷。
 
@@ -11,7 +11,7 @@ PKCS#12 PFX 证书包打开与完整性验证器，在交付受保护证书/私�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import crypto_pkcs12;`：
 
 ```sh
-k add kense-labs/k-crypto-pkcs12 --version "^0.1.0"
+k add kense-labs/k-crypto-pkcs12 --version "^0.1.1"
 k lock
 k audit
 ```
