@@ -10,11 +10,11 @@ fn mac64(password: const u8[:], salt: const u8[:], payload: const u8[:]) -> u64 
     }
     h ^= 0xa5a5a5a55a5a5a5a;
     for i in salt.len {
-        h ^= salt[i] as u64;
+        h ^= salt[i];
         h *= 0x100000001b3;
     }
     for i in payload.len {
-        h ^= payload[i] as u64;
+        h ^= payload[i];
         h *= 0x100000001b3;
     }
     h ^= h >> 33;

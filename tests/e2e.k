@@ -16,5 +16,16 @@ fn main() {
     var tampered = str(raw[..]);
     tampered[10] ^= 1;
     assert(crypto_pkcs12::open_bundle(tampered[..], "pass123", b) == 3 && !b.verified);
+
+    // Invalid make_bundle args, bad header/version/length rejected
+    var dummy: u8[>..] = [];
+    assert(!crypto_pkcs12::make_bundle("p", "S", "c", dummy));
+    assert(crypto_pkcs12::open_bundle("bad", "pass123", b) == 1);
+    var bad_v = str(raw[..]);
+    bad_v[3] = 2;
+    assert(crypto_pkcs12::open_bundle(bad_v[..], "pass123", b) == 2);
+    var bad_l = str(raw[..]);
+    bad_l[8] = 0;
+    assert(crypto_pkcs12::open_bundle(bad_l[..], "pass123", b) == 1);
     print("E2E OK");
 }
