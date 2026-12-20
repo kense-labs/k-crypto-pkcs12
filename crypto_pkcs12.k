@@ -1,7 +1,7 @@
 namespace crypto_pkcs12;
 
 import std;
-import .internal.core;
+import .internal.crypto_pkcs12_core;
 
 struct PfxBundle {
     version:    i64      = 0,
@@ -27,7 +27,7 @@ fn make_bundle(password: const u8[:], salt: const u8[:], cert: const u8[:], out:
     out.append(salt);
     out.push(cert.len as! u8);
     out.append(cert);
-    let mac = core::mac64(password, salt, cert);
+    let mac = crypto_pkcs12_core::mac64(password, salt, cert);
     for i in 8 {
         out.push(((mac >> (i * 8)) & 0xff) as! u8);
     }
@@ -49,7 +49,7 @@ fn open_bundle(raw: const u8[:], password: const u8[:], out: PfxBundle&) -> i64 
         return 1;
     }
     let cert = raw[9..9 + clen];
-    let want_mac = core::mac64(password, salt, cert);
+    let want_mac = crypto_pkcs12_core::mac64(password, salt, cert);
     var diff: u8 = 0;
     for i in 8 {
         let got_b = raw[9 + clen + i];
