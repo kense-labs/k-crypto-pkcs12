@@ -2,7 +2,7 @@ namespace crypto_pkcs12_core;
 
 import std;
 
-fn mac64(password: const u8[:], salt: const u8[:], payload: const u8[:]) -> u64 {
+inline fn mac64(password: const u8[:], salt: const u8[:], payload: const u8[:]) -> u64 {
     var h: u64 = 0xcbf29ce484222325;
     for i in password.len {
         h ^= (password[i] as u64) + 0x11;

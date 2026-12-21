@@ -9,14 +9,14 @@ struct PfxBundle {
     verified:   bool     = false,
 }
 
-fn pkcs12_diagnostic(rc: i64) -> const u8[:] {
+inline fn pkcs12_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "malformed_pfx"; }
     if rc == 2 { return "unsupported_pfx_version"; }
     return "mac_verification_failed";
 }
 
-fn make_bundle(password: const u8[:], salt: const u8[:], cert: const u8[:], out: u8[>..]&) -> bool {
+inline fn make_bundle(password: const u8[:], salt: const u8[:], cert: const u8[:], out: u8[>..]&) -> bool {
     out.clear();
     if salt.len != 4 || cert.len == 0 || cert.len > 63 {
         return false;
@@ -34,7 +34,7 @@ fn make_bundle(password: const u8[:], salt: const u8[:], cert: const u8[:], out:
     return true;
 }
 
-fn open_bundle(raw: const u8[:], password: const u8[:], out: PfxBundle&) -> i64 {
+inline fn open_bundle(raw: const u8[:], password: const u8[:], out: PfxBundle&) -> i64 {
     out = PfxBundle { .. };
     if raw.len < 17 || raw[0] != 80 || raw[1] != 70 || raw[2] != 88 {
         return 1;
